@@ -226,8 +226,19 @@ fn main() -> Result<()> {
         let cpus = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get);
         runtime.worker_threads(cpus.clamp(1, DEFAULT_WORKERS));
     }
-    runtime.build()?.block_on(run())
+    let runtime = runtime.build()?;
+    let result = runtime.block_on(run());
+    // Everything that must finish has been awaited in `run`. Dropping the
+    // runtime would also wait for a blocked `read` on stdin, which never
+    // returns while the parent keeps an idle pipe open.
+    runtime.shutdown_background();
+    result
 }
+
+/// How long a stopping daemon waits for requests in progress. Streams and
+/// long polls end on the shutdown token; this bounds the rest, such as a
+/// client that never finishes sending its request.
+const HTTP_DRAIN: Duration = Duration::from_secs(5);
 
 async fn run() -> Result<()> {
     tracing_subscriber::fmt()
@@ -597,15 +608,23 @@ async fn run() -> Result<()> {
     });
     let v4 = axum::serve(listener, app.clone())
         .with_graceful_shutdown(shutdown.clone().cancelled_owned());
-    match listener_v6 {
-        Some(l6) => {
-            let v6 =
-                axum::serve(l6, app).with_graceful_shutdown(shutdown.clone().cancelled_owned());
-            let (a, b) = tokio::join!(v4, v6);
-            a?;
-            b?;
+    let serve = async {
+        match listener_v6 {
+            Some(l6) => {
+                let v6 =
+                    axum::serve(l6, app).with_graceful_shutdown(shutdown.clone().cancelled_owned());
+                let (a, b) = tokio::join!(v4, v6);
+                a.and(b)
+            }
+            None => v4.await,
         }
-        None => v4.await?,
+    };
+    tokio::select! {
+        served = serve => served?,
+        () = async {
+            shutdown.cancelled().await;
+            tokio::time::sleep(HTTP_DRAIN).await;
+        } => tracing::warn!("closing connections with unfinished requests"),
     }
     shutdown.cancel();
     if let Some(path) = &runtime_file {
