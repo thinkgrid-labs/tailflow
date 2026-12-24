@@ -119,7 +119,7 @@ pub fn open(port: u16, args: &DashboardArgs) -> Result<()> {
     let url = format!("http://127.0.0.1:{port}{path}");
     if args.no_open || !open_browser(&url) {
         println!("{url}");
-        eprintln!("One-time sign-in link, valid 5 minutes. Open it in the browser you use for the dashboard.");
+        eprintln!("One-time sign-in link, valid 60 seconds. Open it in the browser you use for the dashboard.");
     } else {
         eprintln!("Opened the TailFlow dashboard in your browser.");
     }

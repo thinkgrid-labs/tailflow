@@ -121,7 +121,7 @@ enum Command {
         action: AgentAction,
     },
     /// Open the dashboard of a running daemon in the browser with a fresh
-    /// one-time sign-in link (valid 5 minutes, single use)
+    /// one-time sign-in link (valid 60 seconds, single use)
     Dashboard(dashboard_cli::DashboardArgs),
     /// Print the running daemon's API token, for `curl` and scripts:
     /// `curl -H "Authorization: Bearer $(tailflow-daemon token)" …`
