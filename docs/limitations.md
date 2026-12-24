@@ -90,8 +90,9 @@ cut and marked `… [tailflow: line truncated from N bytes]`. Durable history is
 
 - an event counts as persisted only after its batch commits; with the default
   `synchronous = "normal"` the newest commits can be lost on power failure;
-- the size cap applies to live database pages; the WAL and not-yet-reclaimed
-  free pages can briefly add to the file size;
+- the size cap applies to live database pages; the WAL and free pages add to
+  the file size, and cleanup does not shrink the file
+  ([how to shrink it](storage.md#retention));
 - the TUI does not write history;
 - one database is shared by all your daemons by default, so history from
   other projects (recorded under their own privacy settings) is visible unless
