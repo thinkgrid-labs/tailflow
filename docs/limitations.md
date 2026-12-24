@@ -19,8 +19,7 @@ tests or on one development machine:
   Codex sessions on Windows have not been run.
 - **Long runs:** the longest runs so far are 8-hour soaks of earlier
   development builds (macOS: memory flat; a Linux VM: still rising slowly at
-  hour 8). A 24-hour Linux endurance run of this release has not been
-  done.
+  hour 8). A 24-hour Linux endurance run has not been done.
 - **Benchmarks:** TailFlow has not been benchmarked on a quiet, dedicated
   host, or on Linux or Windows, so these docs publish no CPU or memory
   figures.

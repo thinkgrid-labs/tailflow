@@ -220,7 +220,7 @@ Commit ids are validated before they are passed to Git. See
 
 ## Dependency advisories
 
-At the time of writing (2026-11-27), `cargo audit` reports no known
+At the time of writing (2026-12-24), `cargo audit` reports no known
 vulnerabilities in TailFlow's dependencies and `npm audit` reports none in
 the dashboard's. `cargo audit` does report warnings:
 
