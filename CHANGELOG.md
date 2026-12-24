@@ -18,7 +18,8 @@ changed:
 
 - **Security:** `serde_json` 1.0.157 (RUSTSEC-2026-0650). One crafted JSON
   log line could overflow the daemon's stack and stop it; a large crafted
-  hook input could do the same to `tailflow agent hook`.
+  hook input could do the same to `tailflow agent hook`. The daemon in 0.3.3
+  is affected too, by a larger line.
 - The daemon and the terminal UI exit when stdin is an idle open pipe. The
   daemon could finish shutting down yet never exit.
 - A client that never finishes sending a request can no longer hold up
