@@ -110,10 +110,14 @@ fn main() -> Result<()> {
         Some(Command::Session { args }) => return forward_to_daemon("session", &args),
         None => {}
     }
-    tokio::runtime::Builder::new_multi_thread()
+    let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
-        .build()?
-        .block_on(run_tui(cli))
+        .build()?;
+    let result = runtime.block_on(run_tui(cli));
+    // Do not wait for a blocked `read` on stdin: in `cmd | tailflow` it
+    // returns only when `cmd` prints again.
+    runtime.shutdown_background();
+    result
 }
 
 async fn run_tui(cli: Cli) -> Result<()> {
