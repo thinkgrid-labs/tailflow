@@ -1,10 +1,10 @@
 # Agent capture: recording what your coding agent does
 
 > **Since v0.4.0.**
-> Supported agents: **Claude Code** (tested with a live 2.1.331 session) and
+> Supported agents: **Claude Code** (tested with live 2.1.331 and 2.1.354 sessions on macOS) and
 > **OpenAI Codex** (0.124+; built from the published hook schemas, tested
 > with synthetic hook input and with a live 0.171 session on macOS).
-> On Windows, both are tested in CI with synthetic hook input only.
+> On Linux and Windows, both are tested in CI with synthetic hook input only.
 
 TailFlow can record a coding agent's own activity: its sessions, the tools it
 calls, the shell commands it runs, and the files its tools report reading or

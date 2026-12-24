@@ -14,9 +14,11 @@ tests or on one development machine:
   resume, subagents, `apply_patch`, token counts, spool replay), with hook
   trust granted for each run. The interactive `/hooks` trust review, and
   live Codex on Linux and Windows, are unconfirmed.
-- **Windows agents:** hook installation, capture, file observation and
-  shutdown pass CI on Windows with synthetic hook input. Real Claude Code and
-  Codex sessions on Windows have not been run.
+- **Agents on Linux and Windows:** hook installation, capture, file
+  observation and shutdown pass CI on both with synthetic hook input. Real
+  Claude Code and Codex sessions have been run on macOS only.
+- **Linux ARM64:** the binaries are cross-compiled and have not been run in
+  our tests.
 - **Long runs:** the longest runs so far are 8-hour soaks of earlier
   development builds (macOS: memory flat; a Linux VM: still rising slowly at
   hour 8). A 24-hour Linux endurance run has not been done.

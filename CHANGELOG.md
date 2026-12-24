@@ -10,8 +10,8 @@ crate APIs; the HTTP API and CLI surfaces are additive within a minor series.
 ## [0.4.0] - 2026-12-24
 
 Some checks were deferred to 0.4.1 and have not passed: a 24-hour Linux
-endurance run, quiet-host benchmarks and real agent sessions on Windows. See
-the [release notes](docs/releases/v0.4.0.md).
+endurance run, quiet-host benchmarks and real agent sessions on Linux and
+Windows. See the [release notes](docs/releases/v0.4.0.md).
 
 This section lists every change since 0.3.3. Since 0.4.0-rc.1, only these
 changed:

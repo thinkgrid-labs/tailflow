@@ -239,8 +239,9 @@ The daemon serves plain HTTP; do not expose it to a network.
 | Linux ARM64 | Yes | Cross-compiled only; not tested |
 | Windows x64 | Yes | Rust tests, smoke tests, agent-hook smoke test with synthetic hook input |
 
-On Windows, hook installation and capture are tested with synthetic input in
-CI; real Claude Code and Codex sessions on Windows have not been validated.
+On Linux and Windows, hook installation and capture are tested with synthetic
+input in CI; real Claude Code and Codex sessions have been validated on macOS
+only.
 
 ## Limitations
 
