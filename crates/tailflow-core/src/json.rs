@@ -97,4 +97,31 @@ mod tests {
         let out = flatten_json(r#"[1,2,3]"#).unwrap();
         assert_eq!(out, "[1,2,3]");
     }
+
+    /// RUSTSEC-2026-0650: `RawValue` tokens nested inside JSON strings escaped
+    /// serde_json's recursion limit, so one 27 KB log line aborted the daemon.
+    /// axum turns on serde_json's `raw_value` feature; this crate's tests
+    /// cover it only when built with the workspace (`cargo test --workspace`).
+    /// Runs on a 2 MiB stack, the size of a tokio worker's.
+    #[test]
+    fn nested_raw_value_tokens_do_not_overflow_the_stack() {
+        let mut line = String::from("1");
+        for _ in 0..60 {
+            let text = format!("{}{line}{}", "[".repeat(120), "]".repeat(120))
+                .replace('\\', "\\u005c")
+                .replace('"', "\\u0022");
+            line = format!(r#"{{"$serde_json::private::RawValue":"{text}"}}"#);
+        }
+        assert!(line.len() < 64 * 1024, "fits in one log line");
+        std::thread::Builder::new()
+            .stack_size(2 * 1024 * 1024)
+            .spawn(move || {
+                // Either outcome is fine; reaching the end is the assertion.
+                let _parsed = is_json(&line);
+                let _flat = flatten_json(&line);
+            })
+            .expect("spawn test thread")
+            .join()
+            .expect("parsing must not panic");
+    }
 }
