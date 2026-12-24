@@ -119,6 +119,23 @@ Any other version is refused. A prerelease never moves `latest`. The tag must be
 
 After a stable release that followed prereleases, `next` still points at the last prerelease. Move it to the stable version so `@next` is never older than `@latest`: run `npm dist-tag add <package>@<version> next` for `tailflow` and each `@thinkgrid/tailflow-<platform>`. Also remove the prerelease install notes from the README and `docs/getting-started.md`.
 
+### If a release run fails partway
+
+The workflow publishes in a fixed order: the five platform packages, then `tailflow`, then the GitHub release. `tailflow` is what users install and it pins the platform packages exactly, so until it is published, `npm install -g tailflow` keeps installing the previous version.
+
+| Where it failed | What is public | What to do |
+|---|---|---|
+| Before "Publish to npm" | Nothing | Fix it on `main`, then delete the tag and tag the new commit. The version can be reused. |
+| During "Publish to npm" | Some platform packages, perhaps all | Fix the cause outside the code (npm outage, credentials), then use **Re-run failed jobs** on the same run. Versions already on npm are skipped. |
+| "registry check failed after publishing" | Every package | npm was slow to update, or a dist-tag is wrong. Compare `npm view <package> dist-tags` with the message, then re-run the failed job. |
+| "GitHub Release" | Every npm package | **Re-run failed jobs**. An existing release for the tag is updated, not duplicated. |
+
+- Once any package is on npm, never move the tag or reuse the version: npm does not allow a version to be replaced. If the code has to change, release the next patch version.
+- Re-run within 7 days. After that the build artifacts have expired, and a full re-run would attach newly built binaries to the GitHub release that differ from the ones on npm. Release the next patch version instead.
+- `E404` on `npm publish` for a package that exists means the credential cannot write to it. `tailflow` and the `@thinkgrid` packages need separate access.
+
+To withdraw a bad stable release, do not unpublish it. Point `latest` back with `npm dist-tag add tailflow@<previous> latest`, add a notice with `npm deprecate tailflow@<bad> "<reason>"`, and mark the previous GitHub release as latest. Tell anyone going back to v0.3.3 to run `tailflow agent uninstall` first: v0.3.3 cannot run the agent hooks, and the agents treat that as "block".
+
 ---
 
 ## Reporting Bugs
