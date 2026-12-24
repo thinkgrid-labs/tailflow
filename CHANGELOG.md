@@ -19,6 +19,12 @@ changed:
 - **Security:** `serde_json` 1.0.157 (RUSTSEC-2026-0650). One crafted JSON
   log line could overflow the daemon's stack and stop it; a large crafted
   hook input could do the same to `tailflow agent hook`.
+- The daemon and the terminal UI exit when stdin is an idle open pipe. The
+  daemon could finish shutting down yet never exit.
+- A client that never finishes sending a request can no longer hold up
+  shutdown; unfinished requests get 5 seconds.
+- `q` quits the terminal UI, as its status bar says, and Ctrl-C also quits
+  while typing a filter.
 - `tailflow-daemon dashboard` states the real lifetime of its sign-in link,
   60 seconds.
 - The release workflow builds the web UI with the same pinned Node version as
