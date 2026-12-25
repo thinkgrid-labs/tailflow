@@ -172,15 +172,19 @@ recorded as gaps — nothing was collecting.
 - **Size cap:** when live database pages exceed `max_size_mb`, the oldest events
   are evicted until usage falls to 90% of the cap.
 - Cleanup runs at startup and every `cleanup_interval_secs` (default 300) in
-  short transactions, and returns free pages to the filesystem gradually.
+  short transactions. Freed pages are reused for new events.
 - A cleanup cycle that removed events ends with a bounded merge (about 64
   pages) of the full-text index segments that consist mostly of deleted
   events' entries — and so does every 20th pass of a long cleanup backlog — so
   those entries do not accumulate and take the size cap away from history.
 
-The size cap applies to live pages. The file on disk can briefly exceed it by
-the WAL (capped at 64 MB after checkpoints) and by free pages not yet returned;
-after a large eviction the file shrinks gradually (about 4 MB per pass).
+The size cap applies to live pages. The file on disk can be larger, by the WAL
+(capped at 64 MB after checkpoints) and by free pages. In 0.4.0 cleanup returns
+almost no free pages to the filesystem (one per pass), so the file stays close
+to its largest size instead of shrinking. To shrink it, run any
+`tailflow-daemon storage purge`; for example, `--before 365d --yes` deletes only
+events older than a year and returns all free pages. This can take minutes on a
+database of a gigabyte or more.
 
 Cleanup passes aim for 250 ms. Clearing a large backlog — for example after
 lowering `max_size_mb` on a multi-gigabyte database — can make individual passes

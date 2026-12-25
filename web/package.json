@@ -20,6 +20,7 @@
     "vite": "^6.4.6"
   },
   "overrides": {
+    "node-html-parser": "9.0.23",
     "source-map-js": "1.2.2"
   }
 }

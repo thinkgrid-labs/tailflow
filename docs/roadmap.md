@@ -46,10 +46,9 @@ Roadmap work should preserve four properties:
 
 ## Still being validated
 
-- Live Codex sessions on Linux and Windows (a live session on macOS has
-  passed).
-- Real Claude Code and Codex sessions on Windows (so far CI with synthetic
-  hook input).
+- Real Claude Code and Codex sessions on Linux and Windows (so far CI with
+  synthetic hook input; live sessions on macOS have passed).
+- Running the Linux ARM64 binaries.
 - A 24-hour endurance run on Linux.
 - Benchmarks on a quiet, dedicated host, and on Linux.
 - Upgrading `ratatui` in the terminal UI to clear the `lru` advisory

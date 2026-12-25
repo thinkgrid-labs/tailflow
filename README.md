@@ -108,13 +108,9 @@ path in detail.
 Prebuilt binaries cover macOS (ARM64, x64), Linux (ARM64, x64) and Windows
 (x64). The npm package needs Node.js 18+ but no Rust toolchain.
 
-> v0.4.0 is in testing as an experimental prerelease, v0.4.0-rc.1, on npm `next`.
-> `npm install -g tailflow` still installs v0.3.3, which has no agent capture.
-> [Release notes](docs/releases/v0.4.0-rc.1.md).
-
 ```bash
 # 1. Install tailflow, tailflow-daemon, tailflow-mcp and tailflow-logs
-npm install -g tailflow@next
+npm install -g tailflow
 
 # 2. In your project, pick sources and write tailflow.toml
 cd your-project
@@ -243,8 +239,9 @@ The daemon serves plain HTTP; do not expose it to a network.
 | Linux ARM64 | Yes | Cross-compiled only; not tested |
 | Windows x64 | Yes | Rust tests, smoke tests, agent-hook smoke test with synthetic hook input |
 
-On Windows, hook installation and capture are tested with synthetic input in
-CI; real Claude Code and Codex sessions on Windows have not been validated.
+On Linux and Windows, hook installation and capture are tested with synthetic
+input in CI; real Claude Code and Codex sessions have been validated on macOS
+only.
 
 ## Limitations
 
