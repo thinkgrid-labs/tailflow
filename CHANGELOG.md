@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 While the version is below 1.0.0, minor bumps may include changes to the Rust
 crate APIs; the HTTP API and CLI surfaces are additive within a minor series.
 
-## [0.4.0] - 2026-12-24
+## [0.4.0] - 2026-12-25
 
 Some checks were deferred to 0.4.1 and have not passed: a 24-hour Linux
 endurance run, quiet-host benchmarks and real agent sessions on Linux and
