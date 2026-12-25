@@ -7,13 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 While the version is below 1.0.0, minor bumps may include changes to the Rust
 crate APIs; the HTTP API and CLI surfaces are additive within a minor series.
 
-## [0.4.0-rc.1] - 2026-11-27
+## [0.4.0] - 2026-12-24
 
-**Prerelease.** The first v0.4.0 release candidate, published on npm under
-`next` (`npm install -g tailflow@next`); `latest` stays on 0.3.3. It is
-experimental and for early testing. A 24-hour Linux endurance run,
-quiet-host benchmarks and real agent sessions on Windows have not been done.
-See the [release notes](docs/releases/v0.4.0-rc.1.md).
+Some checks were deferred to 0.4.1 and have not passed: a 24-hour Linux
+endurance run, quiet-host benchmarks and real agent sessions on Linux and
+Windows. See the [release notes](docs/releases/v0.4.0.md).
+
+This section lists every change since 0.3.3. Since 0.4.0-rc.1, only these
+changed:
+
+- **Security:** `serde_json` 1.0.157 (RUSTSEC-2026-0650). One crafted JSON
+  log line could overflow the daemon's stack and stop it; a large crafted
+  hook input could do the same to `tailflow agent hook`. The daemon in 0.3.3
+  is affected too, by a larger line.
+- The daemon and the terminal UI exit when stdin is an idle open pipe. The
+  daemon could finish shutting down yet never exit.
+- A client that never finishes sending a request can no longer hold up
+  shutdown; unfinished requests get 5 seconds.
+- `q` quits the terminal UI, as its status bar says, and Ctrl-C also quits
+  while typing a filter.
+- `tailflow-daemon dashboard` states the real lifetime of its sign-in link,
+  60 seconds.
+- The release workflow builds the web UI with the same pinned Node version as
+  its other steps.
 
 - **Durable history.** TailFlow keeps a local, private, queryable history and
   states explicitly when that history is incomplete.
@@ -404,6 +420,11 @@ See the [release notes](docs/releases/v0.4.0-rc.1.md).
   file contents are never recorded; command lines only in `redacted`/`full`
   capture mode.
 
+## [0.4.0-rc.1] - 2026-11-27
+
+Release candidate for 0.4.0, published on npm under `next`. See the
+[release notes](docs/releases/v0.4.0-rc.1.md).
+
 ## [0.3.3] - 2026-08-19
 
 Correctness release for the agent contract. Every change here closes a path
@@ -653,7 +674,8 @@ Initial release.
   (ARM64, x64), Linux (x64, ARM64), and Windows x64.
 - CI running `fmt`, `clippy`, `build`, and `test`.
 
-[Unreleased]: https://github.com/thinkgrid-labs/tailflow/compare/v0.4.0-rc.1...HEAD
+[Unreleased]: https://github.com/thinkgrid-labs/tailflow/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/thinkgrid-labs/tailflow/compare/v0.3.3...v0.4.0
 [0.4.0-rc.1]: https://github.com/thinkgrid-labs/tailflow/compare/v0.3.3...v0.4.0-rc.1
 [0.3.3]: https://github.com/thinkgrid-labs/tailflow/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/thinkgrid-labs/tailflow/compare/v0.3.1...v0.3.2

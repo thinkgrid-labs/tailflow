@@ -14,13 +14,14 @@ tests or on one development machine:
   resume, subagents, `apply_patch`, token counts, spool replay), with hook
   trust granted for each run. The interactive `/hooks` trust review, and
   live Codex on Linux and Windows, are unconfirmed.
-- **Windows agents:** hook installation, capture, file observation and
-  shutdown pass CI on Windows with synthetic hook input. Real Claude Code and
-  Codex sessions on Windows have not been run.
+- **Agents on Linux and Windows:** hook installation, capture, file
+  observation and shutdown pass CI on both with synthetic hook input. Real
+  Claude Code and Codex sessions have been run on macOS only.
+- **Linux ARM64:** the binaries are cross-compiled and have not been run in
+  our tests.
 - **Long runs:** the longest runs so far are 8-hour soaks of earlier
   development builds (macOS: memory flat; a Linux VM: still rising slowly at
-  hour 8). A 24-hour Linux endurance run of this release has not been
-  done.
+  hour 8). A 24-hour Linux endurance run has not been done.
 - **Benchmarks:** TailFlow has not been benchmarked on a quiet, dedicated
   host, or on Linux or Windows, so these docs publish no CPU or memory
   figures.
@@ -89,8 +90,9 @@ cut and marked `… [tailflow: line truncated from N bytes]`. Durable history is
 
 - an event counts as persisted only after its batch commits; with the default
   `synchronous = "normal"` the newest commits can be lost on power failure;
-- the size cap applies to live database pages; the WAL and not-yet-reclaimed
-  free pages can briefly add to the file size;
+- the size cap applies to live database pages; the WAL and free pages add to
+  the file size, and cleanup does not shrink the file
+  ([how to shrink it](storage.md#retention));
 - the TUI does not write history;
 - one database is shared by all your daemons by default, so history from
   other projects (recorded under their own privacy settings) is visible unless
